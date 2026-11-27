@@ -1,0 +1,24 @@
+@tailwind base; @tailwind components; @tailwind utilities;
+:root{--bg:#E9F0F2;--surface:#fff;--ink:#0F2A36;--mute:#5B7480;--line:#D3E0E5;--brand:#0B7A83;--soft:#D8EEF0;--onbrand:#fff;--danger:#C2334D}
+.dark{--bg:#09161F;--surface:#102431;--ink:#E3EEF3;--mute:#8DA6B2;--line:#1E3746;--brand:#5CC8D0;--soft:#143947;--onbrand:#06202A;--danger:#FF8DA1;color-scheme:dark}
+body{@apply bg-bg text-ink font-body antialiased;margin:0}
+h1,h2,h3{@apply font-display}
+:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+.btn{@apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-medium transition-colors disabled:opacity-50 disabled:cursor-not-allowed}
+.btn-p{background:var(--brand);color:var(--onbrand)}.btn-p:hover:not(:disabled){filter:brightness(1.08)}
+.btn-g{border:1px solid var(--line);background:var(--surface)}.btn-g:hover{background:var(--soft)}
+.btn-d{color:var(--danger)}.btn-d:hover{background:color-mix(in srgb,var(--danger) 12%,transparent)}
+.icon-btn{@apply inline-flex h-9 w-9 items-center justify-center rounded-lg text-mute transition-colors hover:bg-soft hover:text-ink}
+.inp{@apply w-full rounded-xl border border-line bg-surface px-3.5 py-2.5 text-sm outline-none transition-colors placeholder:text-mute focus:border-brand}
+.lbl{@apply mb-1.5 block text-sm font-medium text-mute}
+.tbl{@apply w-full text-sm}.tbl th{@apply px-4 pb-3 text-start text-xs font-medium text-mute}
+.tbl td{@apply border-t border-line px-4 py-3.5 align-middle}
+.tbl tbody tr:hover{background:color-mix(in srgb,var(--soft) 45%,transparent)}
+.panel{@apply rounded-2xl bg-surface p-5 sm:p-6}
+.nav{@apply flex items-center gap-3 whitespace-nowrap rounded-xl px-3.5 py-2.5 text-sm font-medium text-mute transition-colors hover:bg-soft hover:text-ink}
+.nav[data-on=true]{background:var(--soft);color:var(--brand)}
+.trace{stroke-dasharray:100;stroke-dashoffset:0;animation:draw 2.6s ease-out}
+@keyframes draw{from{stroke-dashoffset:100}to{stroke-dashoffset:0}}
+@keyframes pop{from{opacity:0;transform:scale(.97)}to{opacity:1;transform:none}}
+.pop{animation:pop .16s ease-out}
+@media (prefers-reduced-motion:reduce){.trace,.pop{animation:none}}
